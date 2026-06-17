@@ -7,7 +7,14 @@ public class Main {
             System.out.print("$ ");
             Scanner sc = new Scanner(System.in);
             String input = sc.nextLine();
-            if(input.equals("exit")) break;
+
+
+            if(input.startsWith("echo")){
+                System.out.println(input.substring(5));
+                continue;
+            }
+
+            else if(input.equals("exit")) break;
             System.out.println(input + ": command not found");
         }
     }
