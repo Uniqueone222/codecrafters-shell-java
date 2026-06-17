@@ -8,14 +8,20 @@ public class Main {
             Scanner sc = new Scanner(System.in);
             String input = sc.nextLine();
 
+            if(input.equals("exit")) break;
 
-            if(input.startsWith("echo")){
+            else if(input.startsWith("echo")){
                 System.out.println(input.substring(5));
-                continue;
+            }
+            else if(input.startsWith("type")){
+                String input2 = input.substring(5);
+                if(input2.equals("echo") || input2.equals("echo") || input2.equals("echo")){
+                    System.out.println(input2 + " is a shell builtin");
+                }
+                else System.out.println(input2 + ": command not found");
             }
 
-            else if(input.equals("exit")) break;
-            System.out.println(input + ": command not found");
+            else System.out.println(input + ": command not found");
         }
     }
 }
