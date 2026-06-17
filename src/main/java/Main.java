@@ -18,7 +18,7 @@ public class Main {
                 if(input2.equals("type") || input2.equals("echo") || input2.equals("exit")){
                     System.out.println(input2 + " is a shell builtin");
                 }
-                else System.out.println(input2 + ": command not found");
+                else System.out.println(input2 + ": not found");
             }
 
             else System.out.println(input + ": command not found");
