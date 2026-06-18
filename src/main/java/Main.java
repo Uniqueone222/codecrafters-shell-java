@@ -24,6 +24,7 @@ public class Main {
                 boolean found = false;
                 if(command2.equals("type") || command2.equals("echo") || command2.equals("exit")){
                     System.out.println(command2 + " is a shell builtin");
+                    found = true;
                 }
                 else{
                     String path = getPath(command2);
@@ -41,9 +42,6 @@ public class Main {
                     pb.inheritIO();
                     Process process = pb.start();
                     process.waitFor();
-                }
-                else{
-                    System.out.println(command + ": not found");
                 }
             }
         }
