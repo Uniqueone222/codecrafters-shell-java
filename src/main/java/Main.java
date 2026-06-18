@@ -30,7 +30,7 @@ public class Main {
                         currentDir = newDir;
                     }
                     else{
-                        System.out.println(newDir + ": No such File or Directory");
+                        System.out.println("cd: " + newDir + ": No such File or Directory");
                     }
                 }
             }
