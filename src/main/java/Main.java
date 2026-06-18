@@ -1,5 +1,7 @@
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -10,14 +12,14 @@ public class Main {
         while (true) { 
             System.out.print("$ ");
             Scanner sc = new Scanner(System.in);
-            String[] inputs = sc.nextLine().split(" ");
+            String[] inputs = parser(sc.nextLine());
             String command = inputs[0];
             String[] rest = Arrays.copyOfRange(inputs,1,inputs.length);
 
 
             if(command.equals("exit")) break;
             else if(command.equals("echo")){
-                System.out.println(String.join(" ", rest));
+                System.out.println(String.join(" ",rest));
             }
             else if(command.equals("pwd")){
                 System.out.println(currentDir.getAbsolutePath());
@@ -85,5 +87,37 @@ public class Main {
             }
         }
         return null;
+    }
+
+    public static String[] parser(String input) {
+        List<String> tokens = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+
+        boolean inQuotes = false;
+
+        for (char c : input.toCharArray()) {
+
+            if (c == '\'') {
+                inQuotes = !inQuotes;
+            }
+
+            else if (c == ' ' && !inQuotes) {
+                if (current.length() > 0) {
+                    tokens.add(current.toString());
+                    current.setLength(0);
+                }
+            }
+
+            else {
+                current.append(c);
+            }
+        }
+
+        if (current.length() > 0) {
+            tokens.add(current.toString());
+        }
+
+        String[] inputs = tokens.toArray(new String[0]);
+        return inputs;
     }
 }
