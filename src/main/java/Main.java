@@ -100,7 +100,7 @@ public class Main {
                 continue;
             }
             if(!literal){
-                if (c == '\"') {
+                if (c == '\"' && !inQuotes) {
                     inDoubleQuotes = !inDoubleQuotes;
                 }
                 else if (c == '\'' && !inDoubleQuotes) {
