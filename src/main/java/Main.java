@@ -92,16 +92,17 @@ public class Main {
     public static String[] parser(String input) {
         List<String> tokens = new ArrayList<>();
         StringBuilder current = new StringBuilder();
-
+        boolean inDoubleQuotes = false;
         boolean inQuotes = false;
 
         for (char c : input.toCharArray()) {
-
-            if (c == '\'') {
+            if (c == '\"') {
+                inDoubleQuotes = !inDoubleQuotes;
+            }
+            else if (c == '\'') {
                 inQuotes = !inQuotes;
             }
-
-            else if (c == ' ' && !inQuotes) {
+            else if (c == ' ' && !inDoubleQuotes && !inQuotes) {
                 if (current.length() > 0) {
                     tokens.add(current.toString());
                     current.setLength(0);
