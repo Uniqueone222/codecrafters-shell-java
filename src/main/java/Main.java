@@ -26,7 +26,7 @@ public class Main {
                 for(String dir : pathDirs){
                     File file = new File(dir,command);
                     if(file.exists() && file.canExecute()){
-                        System.out.println(command +  "is" + file.getAbsolutePath());
+                        System.out.println(command +  " is " + file.getAbsolutePath());
                         found = true;
                     }
                 }
