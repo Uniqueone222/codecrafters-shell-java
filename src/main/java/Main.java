@@ -96,7 +96,7 @@ public class Main {
         boolean inQuotes = false;
         boolean literal = false;
         for (char c : input.toCharArray()) {
-            if(c == '\\' && !literal){
+            if(c == '\\' && !literal && !inDoubleQuotes && !inQuotes){
                 literal = true;
                 continue;
             }
