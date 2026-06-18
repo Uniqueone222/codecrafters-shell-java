@@ -94,22 +94,31 @@ public class Main {
         StringBuilder current = new StringBuilder();
         boolean inDoubleQuotes = false;
         boolean inQuotes = false;
-
+        boolean literal = false;
         for (char c : input.toCharArray()) {
-            if (c == '\"') {
-                inDoubleQuotes = !inDoubleQuotes;
+            if(c == '\\' && !literal){
+                literal = true;
+                continue;
             }
-            else if (c == '\'' && !inDoubleQuotes) {
-                inQuotes = !inQuotes;
-            }
-            else if (c == ' ' && !inDoubleQuotes && !inQuotes) {
-                if (current.length() > 0) {
-                    tokens.add(current.toString());
-                    current.setLength(0);
+            if(!literal){
+                if (c == '\"') {
+                    inDoubleQuotes = !inDoubleQuotes;
+                }
+                else if (c == '\'' && !inDoubleQuotes) {
+                    inQuotes = !inQuotes;
+                }
+                else if (c == ' ' && !inDoubleQuotes && !inQuotes) {
+                    if (current.length() > 0) {
+                        tokens.add(current.toString());
+                        current.setLength(0);
+                    }
+                }
+
+                else {
+                    current.append(c);
                 }
             }
-
-            else {
+            else{
                 current.append(c);
             }
         }
