@@ -43,6 +43,9 @@ public class Main {
                     Process process = pb.start();
                     process.waitFor();
                 }
+                else{
+                    System.out.println(command + " : command not found");
+                }
             }
         }
     }
