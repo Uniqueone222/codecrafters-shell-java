@@ -24,7 +24,7 @@ public class Main {
             else if(command.equals("type")){
                 String command2 = String.join(" ", rest);
                 boolean found = false;
-                if(command2.equals("type") || command2.equals("echo") || command2.equals("exit")){
+                if(command2.equals("type") || command2.equals("echo") || command2.equals("exit") || command2.equals("pwd")){
                     System.out.println(command2 + " is a shell builtin");
                     found = true;
                 }
