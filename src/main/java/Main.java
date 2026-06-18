@@ -1,26 +1,38 @@
+import java.io.File;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-        // TODO: Uncomment the code below to pass the first stage
+        String[] pathDirs = System.getenv("PATH").split(":");
+        
+
         while (true) { 
             System.out.print("$ ");
             Scanner sc = new Scanner(System.in);
             String input = sc.nextLine();
 
             if(input.equals("exit")) break;
-
+    
             else if(input.startsWith("echo")){
                 System.out.println(input.substring(5));
             }
             else if(input.startsWith("type")){
-                String input2 = input.substring(5);
-                if(input2.equals("type") || input2.equals("echo") || input2.equals("exit")){
-                    System.out.println(input2 + " is a shell builtin");
+                String command = input.substring(5);
+                boolean found = false;
+                if(command.equals("type") || command.equals("echo") || command.equals("exit")){
+                    System.out.println(command + " is a shell builtin");
+                    continue;
                 }
-                else System.out.println(input2 + ": not found");
+                for(String dir : pathDirs){
+                    File file = new File(dir,command);
+                    if(file.exists() && file.canExecute()){
+                        System.out.println(command +  "is" + file.getAbsolutePath());
+                        found = true;
+                    }
+                }
+                
+                if(!found) System.out.println(command + ": not found");
             }
-
             else System.out.println(input + ": command not found");
         }
     }
