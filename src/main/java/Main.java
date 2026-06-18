@@ -8,10 +8,9 @@ public class Main {
     public static void main(String[] args) throws Exception {
         
         File currentDir = new File(System.getProperty("user.dir"));
-
+        Scanner sc = new Scanner(System.in);
         while (true) { 
             System.out.print("$ ");
-            Scanner sc = new Scanner(System.in);
             String[] inputs = parser(sc.nextLine());
             String command = inputs[0];
             String[] rest = Arrays.copyOfRange(inputs,1,inputs.length);
@@ -96,7 +95,7 @@ public class Main {
         boolean inQuotes = false;
         boolean literal = false;
         for (char c : input.toCharArray()) {
-            if(c == '\\' && !literal && !inDoubleQuotes && !inQuotes){
+            if(c == '\\' && !literal && !inQuotes){
                 literal = true;
                 continue;
             }
