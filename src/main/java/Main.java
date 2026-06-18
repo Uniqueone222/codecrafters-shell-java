@@ -33,6 +33,18 @@ public class Main {
                         System.out.println("cd: " + newDir + ": No such file or directory");
                     }
                 }
+                else if(rest[0].startsWith("~")){
+                    currentDir = new File(System.getenv("HOME"));
+                }
+                else{
+                    File newDir = new File(currentDir,rest[0]);
+                    if(newDir.isDirectory()){
+                        currentDir = newDir.getCanonicalFile();
+                    }
+                    else{
+                        System.out.println("cd: " + newDir + ": No such file or directory");
+                    }
+                }
             }
             else if(command.equals("type")){
                 String command2 = String.join(" ", rest);
