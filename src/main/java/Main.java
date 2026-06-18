@@ -44,7 +44,7 @@ public class Main {
                     process.waitFor();
                 }
                 else{
-                    System.out.println(command + " : command not found");
+                    System.out.println(command + ": command not found");
                 }
             }
         }
