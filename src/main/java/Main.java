@@ -99,7 +99,7 @@ public class Main {
             if (c == '\"') {
                 inDoubleQuotes = !inDoubleQuotes;
             }
-            else if (c == '\'') {
+            else if (c == '\'' && !inDoubleQuotes) {
                 inQuotes = !inQuotes;
             }
             else if (c == ' ' && !inDoubleQuotes && !inQuotes) {
