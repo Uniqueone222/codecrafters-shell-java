@@ -12,14 +12,21 @@ public class Main {
             String[] inputs = sc.nextLine().split(" ");
             String command = inputs[0];
             String[] rest = Arrays.copyOfRange(inputs,1,inputs.length);
+            File currentDir = new File(System.getProperty("user.dir"));
+
 
             if(command.equals("exit")) break;
-    
             else if(command.equals("echo")){
                 System.out.println(String.join(" ", rest));
             }
             else if(command.equals("pwd")){
-                System.out.println(System.getProperty("user.dir"));
+                System.out.println(currentDir.getAbsolutePath());
+            }
+            else if(command.equals("cd")){
+                if(rest[0].startsWith("/")){
+                    currentDir = new File(rest[0]);
+                    
+                }
             }
             else if(command.equals("type")){
                 String command2 = String.join(" ", rest);
