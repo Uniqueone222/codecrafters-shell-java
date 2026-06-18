@@ -37,7 +37,7 @@ public class Main {
             else{
                 String executablePath = getPath(command);
                 if(executablePath!=null){
-                    ProcessBuilder pb = new ProcessBuilder(rest);
+                    ProcessBuilder pb = new ProcessBuilder(inputs);
                     pb.inheritIO();
                     Process process = pb.start();
                     process.waitFor();
