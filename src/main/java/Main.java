@@ -32,7 +32,7 @@ public class Main {
                         found = true;
                     }
                 }
-                if(!found) System.out.println(command2 + ": command not found" );
+                if(!found) System.out.println(command2 + ": not found" );
             }
             else{
                 String executablePath = getPath(command);
@@ -43,7 +43,7 @@ public class Main {
                     process.waitFor();
                 }
                 else{
-                    System.out.println(command + ": command not found");
+                    System.out.println(command + ": not found");
                 }
             }
         }
