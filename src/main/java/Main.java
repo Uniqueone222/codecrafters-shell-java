@@ -21,6 +21,7 @@ public class Main {
 
             else if(command.equals("type")){
                 String command2 = String.join(" ", rest);
+                boolean found = false;
                 if(command2.equals("type") || command2.equals("echo") || command2.equals("exit")){
                     System.out.println(command2 + " is a shell builtin");
                 }
@@ -28,13 +29,15 @@ public class Main {
                     String path = getPath(command2);
                     if(path!=null){
                         System.out.println(command2 + " is " + path);
+                        found = true;
                     }
                 }
+                if(!found) System.out.println(command2 + ": command not found" );
             }
             else{
                 String executablePath = getPath(command);
                 if(executablePath!=null){
-                    ProcessBuilder pb = new ProcessBuilder(command);
+                    ProcessBuilder pb = new ProcessBuilder(rest);
                     pb.inheritIO();
                     Process process = pb.start();
                     process.waitFor();
