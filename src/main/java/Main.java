@@ -18,7 +18,9 @@ public class Main {
             else if(command.equals("echo")){
                 System.out.println(String.join(" ", rest));
             }
-
+            else if(command.equals("pwd")){
+                System.out.println(System.getProperty("user.dir"));
+            }
             else if(command.equals("type")){
                 String command2 = String.join(" ", rest);
                 boolean found = false;
