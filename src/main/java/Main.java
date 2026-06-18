@@ -120,6 +120,7 @@ public class Main {
             }
             else{
                 current.append(c);
+                literal = false;
             }
         }
 
