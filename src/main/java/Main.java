@@ -28,6 +28,7 @@ public class Main {
                     if(file.exists() && file.canExecute()){
                         System.out.println(command +  " is " + file.getAbsolutePath());
                         found = true;
+                        break;
                     }
                 }
                 
