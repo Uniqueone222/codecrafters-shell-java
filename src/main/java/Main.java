@@ -68,6 +68,7 @@ public class Main {
                 if(executablePath!=null){
                     ProcessBuilder pb = new ProcessBuilder(inputs);
                     pb.inheritIO();
+                    pb.directory(currentDir);
                     Process process = pb.start();
                     process.waitFor();
                 }
@@ -92,21 +93,21 @@ public class Main {
         List<String> tokens = new ArrayList<>();
         StringBuilder current = new StringBuilder();
         boolean inDoubleQuotes = false;
-        boolean inQuotes = false;
+        boolean inSingleQuotes = false;
         boolean literal = false;
         for (char c : input.toCharArray()) {
-            if(c == '\\' && !literal && !inQuotes){
+            if(c == '\\' && !literal && !inSingleQuotes){
                 literal = true;
                 continue;
             }
             if(!literal){
-                if (c == '\"' && !inQuotes) {
+                if (c == '\"' && !inSingleQuotes) {
                     inDoubleQuotes = !inDoubleQuotes;
                 }
                 else if (c == '\'' && !inDoubleQuotes) {
-                    inQuotes = !inQuotes;
+                    inSingleQuotes = !inSingleQuotes;
                 }
-                else if (c == ' ' && !inDoubleQuotes && !inQuotes) {
+                else if (c == ' ' && !inDoubleQuotes && !inSingleQuotes) {
                     if (current.length() > 0) {
                         tokens.add(current.toString());
                         current.setLength(0);
