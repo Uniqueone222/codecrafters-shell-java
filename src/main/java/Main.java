@@ -92,43 +92,49 @@ public class Main {
     public static String[] parser(String input) {
         List<String> tokens = new ArrayList<>();
         StringBuilder current = new StringBuilder();
-        boolean inDoubleQuotes = false;
         boolean inSingleQuotes = false;
-        boolean literal = false;
+        boolean inDoubleQuotes = false;
+        boolean escaped = false;
+
         for (char c : input.toCharArray()) {
-            if(c == '\\' && !literal && !inSingleQuotes){
-                literal = true;
+
+            if (escaped) {
+                current.append(c);
+                escaped = false;
                 continue;
             }
-            if(!literal){
-                if (c == '\"' && !inSingleQuotes) {
-                    inDoubleQuotes = !inDoubleQuotes;
-                }
-                else if (c == '\'' && !inDoubleQuotes) {
-                    inSingleQuotes = !inSingleQuotes;
-                }
-                else if (c == ' ' && !inDoubleQuotes && !inSingleQuotes) {
-                    if (current.length() > 0) {
-                        tokens.add(current.toString());
-                        current.setLength(0);
-                    }
-                }
 
-                else {
-                    current.append(c);
+            if (!inSingleQuotes && c == '\\') {
+                escaped = true;
+                continue;
+            }
+
+            if (!inDoubleQuotes && c == '\'') {
+                inSingleQuotes = !inSingleQuotes;
+                continue;
+            }
+
+            if (!inSingleQuotes && c == '"') {
+                inDoubleQuotes = !inDoubleQuotes;
+                continue;
+            }
+
+            if (!inSingleQuotes && !inDoubleQuotes && c == ' ') {
+                if (current.length() > 0) {
+                    tokens.add(current.toString());
+                    current.setLength(0);
                 }
+                continue;
             }
-            else{
-                current.append(c);
-                literal = false;
-            }
+
+            current.append(c);
         }
 
         if (current.length() > 0) {
             tokens.add(current.toString());
         }
 
-        String[] inputs = tokens.toArray(new String[0]);
-        return inputs;
+        return tokens.toArray(new String[0]);
+
     }
 }
