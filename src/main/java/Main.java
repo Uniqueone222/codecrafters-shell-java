@@ -177,11 +177,15 @@ public class Main {
                     tokens.add(current.toString());
                     current.setLength(0);
                 }
-
-                if (i + 1 < input.length() && input.charAt(i + 1) == '>') {
+                if(c=='1'){
+                    tokens.add(">");
+                    i++;
+                }
+                else if (i + 1 < input.length() && input.charAt(i + 1) == '>') {
                     tokens.add(">>");
                     i++;
-                } else {
+                }
+                else {
                     tokens.add(">");
                 }
 
