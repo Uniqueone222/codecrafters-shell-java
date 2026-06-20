@@ -171,7 +171,7 @@ public class Main {
                 inDoubleQuotes = !inDoubleQuotes;
                 continue;
             }
-            if (!inSingleQuotes && !inDoubleQuotes && c == '>') {
+            if (!inSingleQuotes && !inDoubleQuotes && (c == '>' || (c=='1' && i + 1 < input.length() && input.charAt(i+1)=='>'))) {
 
                 if (current.length() > 0) {
                     tokens.add(current.toString());
