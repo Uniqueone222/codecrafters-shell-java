@@ -57,6 +57,14 @@ public class Main {
                 );
             }
 
+            PrintStream err = System.err;
+
+            if (stderrFile != null) {
+                err = new PrintStream(
+                    new FileOutputStream(stderrFile, stderrAppend)
+                );
+            }
+
             String command = inputs[0];
             String[] rest = Arrays.copyOfRange(inputs,1,inputs.length);
 
