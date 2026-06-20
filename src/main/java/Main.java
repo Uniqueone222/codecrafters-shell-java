@@ -116,6 +116,7 @@ public class Main {
                                 new File(stdoutFile)
                             );
                         }
+                        pb.redirectError(ProcessBuilder.Redirect.INHERIT);
                     } else {
                         pb.inheritIO();
                     }
