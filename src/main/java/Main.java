@@ -136,6 +136,8 @@ public class Main {
                     if (stdoutFile == null && stderrFile == null) {
                         pb.inheritIO();
                     }
+                    Process process = pb.start();
+                    process.waitFor();
                 }
             }
             if (out != System.out) out.close();
