@@ -141,8 +141,12 @@ public class Main {
                         }
                     }
 
-                    if (stdoutFile == null && stderrFile == null) {
-                        pb.inheritIO();
+                    if (stdoutFile == null) {
+                        pb.redirectOutput(ProcessBuilder.Redirect.INHERIT);
+                    }
+
+                    if (stderrFile == null) {
+                        pb.redirectError(ProcessBuilder.Redirect.INHERIT);
                     }
                     Process process = pb.start();
                     process.waitFor();
@@ -227,6 +231,10 @@ public class Main {
                             && input.charAt(i) == '1'
                             && input.charAt(i+1) == '>'
                             && input.charAt(i+2) == '>'){
+                    if (current.length() > 0) {
+                        tokens.add(current.toString());
+                        current.setLength(0);
+                    }
                     tokens.add(">>");
                     i += 2;
                     continue;
@@ -255,7 +263,16 @@ public class Main {
                     tokens.add(">");
                     i++;
                     continue;
-                } 
+                }
+                if (input.charAt(i) == '>') {
+                    if (current.length() > 0) {
+                        tokens.add(current.toString());
+                        current.setLength(0);
+                    }
+
+                    tokens.add(">");
+                    continue;
+                }
             }
 
             if (!inSingleQuotes && !inDoubleQuotes && c == ' ') {
