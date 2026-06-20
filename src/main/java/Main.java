@@ -215,18 +215,6 @@ public class Main {
                     continue;
                 }
 
-                if(i + 1 < input.length()
-                        && (c == '1' && input.charAt(i + 1) == '>' || c=='1')){
-                    
-                    if (current.length() > 0) {
-                        tokens.add(current.toString());
-                        current.setLength(0);
-                    }
-
-                    tokens.add(">");
-                    i++;
-                    continue;
-                } 
                 if(i + 2 < input.length()
                             && input.charAt(i) == '1'
                             && input.charAt(i+1) == '>'
@@ -247,6 +235,19 @@ public class Main {
                     i++;
                     continue;
                 }
+                if (i + 1 < input.length()
+                        && input.charAt(i) == '1'
+                        && input.charAt(i + 1) == '>') {
+                    
+                    if (current.length() > 0) {
+                        tokens.add(current.toString());
+                        current.setLength(0);
+                    }
+
+                    tokens.add(">");
+                    i++;
+                    continue;
+                } 
             }
 
             if (!inSingleQuotes && !inDoubleQuotes && c == ' ') {
